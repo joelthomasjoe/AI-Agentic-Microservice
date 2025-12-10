@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ollama Agentic Microservice - AI Agent with Tool Calling</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🤖 AI Agentic Microservice</h1>
+            <p class="subtitle">ReAct-style agent with dynamic tool calling powered by Llama 3.2</p>
+        </header>
+
+        <div class="main-content">
+            <div class="chat-container">
+                <div class="chat-header">
+                    <h2>Agent Chat</h2>
+                    <div class="status-indicator">
+                        <span id="status" class="status-dot"></span>
+                        <span id="status-text">Connecting...</span>
+                    </div>
+                </div>
+                
+                <div id="chat-messages" class="chat-messages">
+                    <div class="message system">
+                        <p>Welcome! I'm an AI agent that can use tools to help you. Try asking me to:</p>
+                        <ul>
+                            <li>Calculate math expressions</li>
+                            <li>Get weather information</li>
+                            <li>Look up GitHub user information</li>
+                            <li>Or combine multiple tasks!</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="input-container">
+                    <div class="input-wrapper">
+                        <textarea 
+                            id="message-input" 
+                            placeholder="Ask me anything... (e.g., 'Calculate 15 * 8 and get weather for London')"
+                            rows="2"
+                        ></textarea>
+                        <button id="send-btn" onclick="sendMessage()">
+                            <span>Send</span>
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                                <line x1="22" y1="2" x2="11" y2="13"></line>
+                                <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+                            </svg>
+                        </button>
+                    </div>
+                    <div class="options">
+                        <label>
+                            <input type="checkbox" id="stream-toggle"> Stream response
+                        </label>
+                        <button id="clear-btn" onclick="clearChat()">Clear Chat</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="sidebar">
+                <div class="info-card">
+                    <h3>Available Tools</h3>
+                    <div class="tool-item">
+                        <strong>🧮 Calculator</strong>
+                        <p>Evaluate mathematical expressions</p>
+                    </div>
+                    <div class="tool-item">
+                        <strong>🌤️ Weather</strong>
+                        <p>Get weather information for cities</p>
+                    </div>
+                    <div class="tool-item">
+                        <strong>💻 GitHub</strong>
+                        <p>Look up user profiles and repositories</p>
+                    </div>
+                </div>
+
+                <div class="info-card">
+                    <h3>Example Queries</h3>
+                    <div class="example-queries">
+                        <button class="example-btn" onclick="setExample('Calculate 25 * 4')">
+                            Calculate 25 × 4
+                        </button>
+                        <button class="example-btn" onclick="setExample('What is the weather in Tokyo?')">
+                            Weather in Tokyo
+                        </button>
+                        <button class="example-btn" onclick="setExample('Get GitHub info for user octocat')">
+                            GitHub: octocat
+                        </button>
+                        <button class="example-btn" onclick="setExample('Calculate 10 + 5 and get weather for London')">
+                            Multi-tool query
+                        </button>
+                    </div>
+                </div>
+
+                <div class="info-card">
+                    <h3>System Info</h3>
+                    <div class="system-info">
+                        <p><strong>Model:</strong> <span id="model-name">Llama 3.2</span></p>
+                        <p><strong>Mode:</strong> ReAct Agent</p>
+                        <p><strong>Optimization:</strong> CPU-only</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="/static/app.js"></script>
+</body>
+</html>
+
